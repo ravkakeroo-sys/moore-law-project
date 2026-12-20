@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قانون مور وكفاءة الخوادم</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #080f20;
+    color: white;
+    line-height: 1.9;
+}
+
+header {
+    background: #101b35;
+    text-align: center;
+    padding: 30px 15px;
+    border-bottom: 1px solid #263d70;
+}
+
+.logo {
+    color: #42c8ff;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #aebed8;
+    margin-top: 8px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 10px;
+    background: #0c162c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button {
+    background: transparent;
+    color: #d5e2f5;
+    border: 1px solid #29436d;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+nav button:hover,
+nav button.selected {
+    background: #1676bd;
+    color: white;
+}
+
+.page {
+    display: none;
+    max-width: 1050px;
+    margin: auto;
+    padding: 55px 22px;
+    min-height: 70vh;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    color: #48caff;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #9d8cff;
+    margin: 15px 0;
+}
+
+p {
+    color: #c3cde0;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #13284b, #251b4b);
+    padding: 40px 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border: 1px solid #31528a;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.card {
+    background: #121f3b;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #263e68;
+    margin-top: 22px;
+}
+
+.highlight {
+    color: #42caff;
+    font-weight: bold;
+}
+
+.number {
+    font-size: 27px;
+    color: #42caff;
+    font-weight: bold;
+}
+
+ul {
+    color: #c3cde0;
+    padding-right: 25px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+.source a {
+    color: #42caff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.source a:hover {
+    text-decoration: underline;
+}
+
+.next {
+    background: #1676bd;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101b35;
+    color: #8496b5;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .page {
+        padding: 35px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">قانون مور | MOORE'S LAW</div>
+    <p class="subtitle">
+        تطور المعالجات وكفاءة الطاقة ومستقبل الحوسبة
+    </p>
+</header>
+
+<nav>
+    <button class="selected" onclick="showPage('home',this)">الرئيسية</button>
+    <button onclick="showPage('timeline',this)">تاريخ قانون مور</button>
+    <button onclick="showPage('limits',this)">الحدود الفيزيائية</button>
+    <button onclick="showPage('servers',this)">كفاءة الخوادم</button>
+    <button onclick="showPage('future',this)">مستقبل التكنولوجيا</button>
+</nav>
+
+
+<!-- الصفحة الأولى -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+    <h1>قانون مور وكفاءة الخوادم</h1>
+
+    <p>
+        رحلة لفهم تطور معالجات الحاسوب وعلاقته
+        باستهلاك الطاقة الكهربائية في الخوادم.
+    </p>
+</div>
+
+<div class="card">
+    <h2>ما هو قانون مور؟</h2>
+
+    <p>
+        قانون مور هو ملاحظة قدمها جوردون مور عام 1965،
+        وتصف الزيادة التاريخية في عدد الترانزستورات
+        التي يمكن وضعها داخل الدوائر الإلكترونية المتكاملة.
+    </p>
+
+    <p>
+        ساهم هذا التطور في زيادة قدرات الحوسبة
+        وتطوير أجهزة الكمبيوتر والتكنولوجيا الحديثة.
+    </p>
+</div>
+
+<div class="card">
+    <h2>السؤال البحثي الرئيسي</h2>
+
+    <p class="highlight">
+        ما أثر استمرار تصغير حجم معالجات الحواسيب،
+        تطبيقًا لقانون مور، على خفض استهلاك الطاقة
+        الكهربائية في أجهزة الخوادم (Servers)؟
+    </p>
+</div>
+
+<div class="card">
+    <h2>أهداف المشروع</h2>
+
+    <ul>
+        <li>التعرف على قانون مور وتاريخ ظهوره.</li>
+        <li>فهم تطور المعالجات الإلكترونية.</li>
+        <li>دراسة العلاقة بين الأداء واستهلاك الطاقة.</li>
+        <li>التعرف على التحديات التي تواجه الخوادم الحديثة.</li>
+        <li>استكشاف التقنيات المستقبلية لتحسين كفاءة الطاقة.</li>
+    </ul>
+</div>
+
+<button class="next" onclick="showPage('timeline')">
+    ابدأ الاستكشاف ←
+</button>
+
+</section>
+
+
+<!-- الصفحة الثانية -->
+
+<section id="timeline" class="page">
+
+<h1>تاريخ قانون مور</h1>
+
+<p>
+    شهدت صناعة المعالجات تطورًا كبيرًا منذ ظهور
+    قانون مور، وأصبحت الترانزستورات أصغر حجمًا
+    وأكثر عددًا داخل الشرائح الإلكترونية.
+</p>
+
+<div class="card">
+    <div class="number">1965</div>
+    <h2>بداية قانون مور</h2>
+
+    <p>
+        نشر جوردون مور ملاحظته التي توقعت استمرار
+        زيادة عدد المكونات الإلكترونية على الشريحة
+        بمعدل سريع خلال السنوات التالية.
+    </p>
+</div>
+
+<div class="card">
+    <div class="number">1970s</div>
+    <h2>تطور المعالجات الدقيقة</h2>
+
+    <p>
+        شهدت هذه الفترة تطورًا في المعالجات الدقيقة
+        (Microprocessors)، مما ساعد على انتشار
+        الحواسيب واستخدامها في مجالات متعددة.
+    </p>
+</div>
+
+<div class="card">
+    <div class="number">1980s – 1990s</div>
+    <h2>زيادة قدرات الحوسبة</h2>
+
+    <p>
+        استمر تطور الدوائر المتكاملة، وأصبحت
+        الحواسيب قادرة على تنفيذ عمليات أكثر
+        تعقيدًا وسرعة.
+    </p>
+</div>
+
+<div class="card">
+    <div class="number">العصر الحديث</div>
+    <h2>تحديات التصغير</h2>
+
+    <p>
+        أصبح الوصول إلى أحجام أصغر للترانزستورات
+        أكثر تعقيدًا، وظهرت تحديات تتعلق بالطاقة
+        والحرارة وتكاليف التصنيع.
+    </p>
+</div>
+
+<div class="card">
+    <h2>لماذا يعتبر قانون مور مهمًا؟</h2>
+
+    <p>
+        ساعد قانون مور على فهم أحد أهم الاتجاهات
+        التاريخية في تطور التكنولوجيا، وكان له
+        دور في تطور الحواسيب والأجهزة الإلكترونية.
+    </p>
+</div>
+
+<button class="next" onclick="showPage('limits')">
+    الصفحة التالية ←
+</button>
+
+</section>
+
+
+<!-- الصفحة الثالثة -->
+
+<section id="limits" class="page">
+
+<h1>الحدود الفيزيائية للمعالجات</h1>
+
+<p>
+    مع استمرار تصغير الترانزستورات، ظهرت تحديات
+    فيزيائية وتقنية تجعل عملية التطوير أكثر صعوبة.
+</p>
+
+<div class="card">
+    <h2>1. الحرارة</h2>
+
+    <p>
+        تنتج المعالجات حرارة أثناء التشغيل بسبب
+        استهلاك الطاقة الكهربائية. وتحتاج الأجهزة
+        إلى أنظمة تبريد للحفاظ على درجات حرارة
+        مناسبة للتشغيل.
+    </p>
+</div>
+
+<div class="card">
+    <h2>2. تسرب الطاقة</h2>
+
+    <p>
+        عند الوصول إلى أبعاد صغيرة جدًا،
+        قد تظهر ظواهر كهربائية تؤدي إلى تسرب
+        التيار، مما يؤثر على استهلاك الطاقة.
+    </p>
+</div>
+
+<div class="card">
+    <h2>3. صعوبة التصنيع</h2>
+
+    <p>
+        يتطلب إنتاج ترانزستورات أصغر حجمًا
+        تقنيات تصنيع متقدمة ودقة عالية،
+        وهو ما يزيد من تعقيد عملية الإنتاج.
+    </p>
+</div>
+
+<div class="card">
+    <h2>4. العلاقة بين الأداء والطاقة</h2>
+
+    <p>
+        زيادة سرعة المعالج أو عدد العمليات
+        التي ينفذها لا تعني بالضرورة انخفاض
+        استهلاك الطاقة. لذلك يهتم المهندسون
+        بتحسين كفاءة الأداء لكل وحدة طاقة.
+    </p>
+</div>
+
+<div class="card">
+    <h2>النتيجة</h2>
+
+    <p class="highlight">
+        تصغير الترانزستورات قد يساعد على تحسين
+        الكفاءة، لكنه لا يضمن وحده انخفاض
+        استهلاك الكهرباء في جميع الحالات.
+    </p>
+</div>
+
+<button class="next" onclick="showPage('servers')">
+    الصفحة التالية ←
+</button>
+
+</section>
+
+
+<!-- الصفحة الرابعة -->
+
+<section id="servers" class="page">
+
+<h1>كفاءة الطاقة في الخوادم</h1>
+
+<p>
+    الخوادم (Servers) هي أجهزة حاسوب تقدم
+    خدمات وبيانات لأجهزة أخرى، وتُستخدم في
+    تشغيل المواقع والتطبيقات والخدمات الرقمية.
+</p>
+
+<div class="card">
+    <h2>ما هو الخادم؟</h2>
+
+    <p>
+        الخادم جهاز أو نظام حاسوبي يستقبل الطلبات
+        ويعالج البيانات ويقدم خدمات للمستخدمين
+        عبر الشبكات.
+    </p>
+</div>
+
+<div class="card">
+    <h2>استهلاك الطاقة في الخوادم</h2>
+
+    <p>
+        تحتاج الخوادم إلى الكهرباء لتشغيل
+        المعالجات والذاكرة ووحدات التخزين
+        وأنظمة التبريد.
+    </p>
+
+    <p>
+        كما أن زيادة الطلب على الخدمات الرقمية
+        قد تؤدي إلى زيادة إجمالي استهلاك الطاقة
+        في مراكز البيانات.
+    </p>
+</div>
+
+<div class="card">
+    <h2>كيف نقيس كفاءة الخادم؟</h2>
+
+    <p>
+        من المقاييس المستخدمة الأداء لكل واط
+        (Performance per Watt)، وهو مقياس يوضح
+        مقدار العمل الحاسوبي الذي يمكن تنفيذه
+        مقابل مقدار الطاقة المستهلكة.
+    </p>
+</div>
+
+<div class="card">
+    <h2>مقارنة مهمة</h2>
+
+    <p>
+        قد يقدم الخادم الحديث أداءً أعلى من خادم
+        أقدم مع استهلاك طاقة أقل لكل عملية.
+        لكن إجمالي استهلاك الكهرباء يعتمد أيضًا
+        على عدد الخوادم وحجم العمل ومدة التشغيل
+        وأنظمة التبريد.
+    </p>
+</div>
+
+<div class="card">
+    <h2>ملاحظة بحثية</h2>
+
+    <p class="highlight">
+        لا يمكن الحكم على كفاءة الخوادم من سرعة
+        المعالج وحدها؛ بل يجب مقارنة الأداء
+        الفعلي باستهلاك الطاقة.
+    </p>
+</div>
+
+<button class="next" onclick="showPage('future')">
+    الصفحة التالية ←
+</button>
+
+</section>
+
+
+<!-- الصفحة الخامسة -->
+
+<section id="future" class="page">
+
+<h1>مستقبل التكنولوجيا</h1>
+
+<p>
+    مع التحديات التي تواجه تصغير المعالجات،
+    ظهرت تقنيات جديدة تهدف إلى تحسين أداء
+    الحوسبة وكفاءة استهلاك الطاقة.
+</p>
+
+<div class="card">
+    <h2>معالجات الرسوميات (GPU)</h2>
+
+    <p>
+        وحدات معالجة الرسوميات هي معالجات
+        تستطيع تنفيذ عدد كبير من العمليات
+        بالتوازي، وتُستخدم في الرسوميات
+        والذكاء الاصطناعي والحوسبة العلمية.
+    </p>
+</div>
+
+<div class="card">
+    <h2>وحدات معالجة الموترات (TPU)</h2>
+
+    <p>
+        وحدات TPU هي معالجات متخصصة صُممت
+        لتسريع عمليات التعلم الآلي والذكاء
+        الاصطناعي.
+    </p>
+</div>
+
+<div class="card">
+    <h2>تحسين كفاءة الطاقة</h2>
+
+    <p>
+        يمكن تحسين كفاءة مراكز البيانات من خلال
+        استخدام معالجات مناسبة لكل مهمة،
+        وتطوير أنظمة التبريد وإدارة الطاقة
+        وتقليل الهدر.
+    </p>
+</div>
+
+<div class="card">
+    <h2>الخلاصة</h2>
+
+    <p>
+        ساهم قانون مور في تطور الحوسبة،
+        لكن تحسين كفاءة الطاقة يحتاج إلى
+        أكثر من مجرد تصغير الترانزستورات.
+        ويعتمد مستقبل التكنولوجيا على تطوير
+        المعالجات والأنظمة وطرق إدارة الطاقة.
+    </p>
+</div>
+
+<div class="card source">
+    <h2>المراجع والمصادر العلمية</h2>
+
+    <p>
+        1. Intel – تاريخ قانون مور:
+        <br>
+        <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/moores-law.html" target="_blank">
+            زيارة المصدر
+        </a>
+    </p>
+
+    <p>
+        2. Gordon Moore – الورقة العلمية الأصلية:
+        <br>
+        <a href="https://doi.org/10.1109/JPROC.1998.658762" target="_blank">
+            زيارة المصدر
+        </a>
+    </p>
+
+    <p>
+        3. SPECpower – قياس كفاءة الخوادم:
+        <br>
+        <a href="https://www.spec.org/power_ssj2008/" target="_blank">
+            زيارة المصدر
+        </a>
+    </p>
+
+    <p>
+        4. Lawrence Berkeley National Laboratory:
+        <br>
+        <a href="https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report" target="_blank">
+            تقرير استهلاك الطاقة في مراكز البيانات
+        </a>
+    </p>
+
+    <p>
+        5. Google Research – TPU:
+        <br>
+        <a href="https://arxiv.org/abs/2304.01433" target="_blank">
+            قراءة البحث العلمي
+        </a>
+    </p>
+</div>
+
+</section>
+
+
+<footer>
+    مشروع قانون مور وكفاءة الخوادم
+    <br>
+    إعداد فريق المشروع – 2026
+</footer>
+
+
+<script>
+
+function showPage(pageId, button) {
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    let buttons = document.querySelectorAll('nav button');
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove('selected');
+    });
+
+    if (button) {
+        button.classList.add('selected');
+    } else {
+        let target = document.querySelector(
+            'nav button[onclick*="' + pageId + '"]'
+        );
+
+        if (target) target.classList.add('selected');
+    }
+
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>
